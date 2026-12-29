@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --ui-bg: #f4f3ef;
+  --ui-canvas: #e9e6de;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f8f7f4;
+  --ui-surface-hover: #efede7;
+  --ui-border: #e2dfd7;
+  --ui-border-strong: #cfcbc0;
+  --ui-ink: #171614;
+  --ui-ink-2: #4b4943;
+  --ui-muted: #767269;
+  --ui-accent: #d94e28;
+  --ui-accent-hover: #c1411e;
+  --ui-accent-soft: #fbeae5;
+  --ui-accent-ink: #ffffff;
+  --ui-success: #15803d;
+  --ui-success-soft: #e7f6ec;
+  --ui-danger: #c81e1e;
+  --ui-danger-soft: #fde8e8;
+  --ui-warning: #b45309;
+  --ui-warning-soft: #fef3c7;
+  --ui-shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.05);
+  --ui-shadow-md: 0 10px 30px rgba(23, 22, 20, 0.08), 0 2px 8px rgba(23, 22, 20, 0.04);
+  --ui-shadow-lg: 0 22px 60px rgba(23, 22, 20, 0.16), 0 4px 16px rgba(23, 22, 20, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ui-bg: #111110;
+  --ui-canvas: #0b0b0a;
+  --ui-surface: #191918;
+  --ui-surface-2: #21211f;
+  --ui-surface-hover: #292926;
+  --ui-border: #2c2c29;
+  --ui-border-strong: #3c3c37;
+  --ui-ink: #f3f1ec;
+  --ui-ink-2: #cbc7bd;
+  --ui-muted: #8f8b81;
+  --ui-accent: #ef6741;
+  --ui-accent-hover: #f57a57;
+  --ui-accent-soft: #311d17;
+  --ui-accent-ink: #111110;
+  --ui-success: #4ade80;
+  --ui-success-soft: #142a1d;
+  --ui-danger: #f87171;
+  --ui-danger-soft: #311616;
+  --ui-warning: #fbbf24;
+  --ui-warning-soft: #2e2410;
+  --ui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ui-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --ui-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--ui-bg);
+    color: var(--ui-ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--ui-border);
+  }
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: var(--ui-border-strong);
+  border-radius: 999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-muted);
+}
+
+.canvas-dots {
+  background-color: var(--ui-canvas);
+  background-image: radial-gradient(color-mix(in srgb, var(--ui-muted) 22%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Editable slide text outlines — strictly disabled during export */
+.slide-editable {
+  outline: none;
+  cursor: text;
+  border-radius: 8px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+.slide-editable:hover {
+  box-shadow: 0 0 0 2px rgba(217, 78, 40, 0.28);
+}
+.slide-editable:focus {
+  box-shadow: 0 0 0 3px rgba(217, 78, 40, 0.55);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Safe-area utility for mobile PWA bottom nav */
+.pb-safe {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ui-btn-primary {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+.ui-btn-primary:hover:not(:disabled) {
+  background: var(--ui-accent-hover);
+}
+.ui-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.ui-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-btn-secondary {
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
+  font-weight: 500;
+  border-radius: 10px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.ui-btn-secondary:hover:not(:disabled) {
+  background: var(--ui-surface-hover);
+  border-color: var(--ui-border-strong);
+}
+
+.ui-input {
+  background: var(--ui-surface-2);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 18%, transparent);
+}
